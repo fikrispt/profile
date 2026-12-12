@@ -250,6 +250,15 @@
     return m === "light" ? "light" : "dark";
   }
 
+  function syncEmbedTheme(mode) {
+    var kc = window.KartuRekeningConfig;
+    if (!kc || (kc.tema && kc.tema !== "auto")) return;
+    var sec = kc.section || {};
+    if (sec.tipe === "solid" || sec.tipe === "gradasi") return;   // widget mengikuti warna section sendiri
+    var v = mode === "dark" ? "gelap" : "terang";
+    document.querySelectorAll(".membed[data-state=\"ready\"]").forEach(function (h) { h.setAttribute("data-tema", v); });
+  }
+
   function applyTheme(target, cfg) {
     runtime.target = target;
     runtime.cfg = cfg;
@@ -262,6 +271,16 @@
     target.setAttribute("data-theme", mode);
     target.setAttribute("data-orb", t.orbAnimate === false ? "off" : "on");
     s.setProperty("color-scheme", mode);
+    /* widget embed (mis. Kartu Rekening) membaca warna latar saat atribut berubah, padahal warna masih
+       bertransisi. Setelah transisi selesai, ubah atribut lagi agar widget mendeteksi tema ulang. */
+    if (target === document.documentElement) {
+      /* sinkron instan (frame berikutnya, setelah widget sempat salah baca) tanpa menunggu transisi */
+      requestAnimationFrame(function () { syncEmbedTheme(mode); });
+      clearTimeout(applyTheme._settle);
+      applyTheme._settle = setTimeout(function () {
+        document.documentElement.setAttribute("data-theme-settled", String(Date.now()));
+      }, 800);
+    }
 
     s.setProperty("--page-bg", P.pageBg);
     s.setProperty("--orb-1", P.orb1);
