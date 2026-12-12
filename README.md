@@ -114,3 +114,58 @@ Nyalakan/matikan dari `demo.html` → tab **Konten** → **Header & Footer situs
 
 - OFF = elemennya dihapus. Jika keduanya OFF, komponen eksternal tidak dimuat sama sekali.
 - Efeknya terlihat di `index.html` (tombol **Buka index**), bukan di preview demo.
+
+## Tab bar (di dalam More Info)
+
+Tab bar ada di dalam panel More Info (baru terlihat setelah More Info dibuka). Isi lama More Info (Tools, Skill, dst.) sekarang ada di tab **Tentang**. Diatur lewat `tabs` di `js/config.js` (atau panel **Konten → Tab bar** di `demo.html`).
+
+```js
+tabs: {
+  show: true, style: "pill",        // pill | underline | segmented
+  align: "center",                  // start | center | full
+  showLabels: true,                 // false = ikon saja
+  defaultTab: "portfolio",          // id tab yang terbuka pertama
+  remember: true,                   // ingat tab terakhir pengunjung
+  hash: true,                       // link langsung: index.html#layanan
+  items: [
+    { id: "portfolio", label: "Portfolio", icon: "grid", hidden: false, sections: [ /* sama seperti More Info */ ] }
+  ]
+}
+```
+
+- **Hide / unhide**: `hidden: true` menyembunyikan tab dari pengunjung tanpa menghapus isinya. Di demo, centang "Sembunyikan tab ini".
+- **Tambah tab baru**: tombol "+ Tambah tab" di demo (maksimal 8), atau tambah objek baru di `tabs.items` (`id` harus unik, huruf kecil tanpa spasi).
+- **Isi tab** memakai struktur section yang sama dengan More Info. Jenis item: `row`, `image`, `text`, dan `price` (kartu harga + tombol).
+- **Gambar** bisa diberi `link` (klik membuka link). Jika kosong, gambar diperbesar (lightbox).
+- **Drag & drop** (mode edit di demo): seret ⠿ untuk mengurutkan tab, section di dalam tab, dan item (juga antar-section dalam tab yang sama). Tab yang disembunyikan tetap di posisinya.
+- Contoh isi (gambar `assets/portfolio/sample-*.jpg`, harga, teks "Tentang") hanyalah placeholder — ganti dengan milikmu.
+
+## Gaya tombol More Info
+
+Saat More Info dibuka, tombolnya menghilang dan diganti tombol ikon bulat di bagian bawah (di atas copyright) untuk menutup kembali.
+
+`cta.shapeMode`: `"glass"` (Glassmorphism, default), `"liquid"` (Liquid Glass), `"solid"`, `"gradient"`. Efek kaca memakai `backdrop-filter`, jadi paling terlihat jika ada background di belakangnya.
+
+## Performa (ringan & smooth)
+
+- Latar orb memakai gradien radial (bukan `filter: blur`), animasi banner memakai `transform` — keduanya berjalan di GPU dan jauh lebih ringan.
+- Efek `backdrop-filter` dibuang dari tombol/baris kecil; pada kartu hanya aktif jika latar berupa gambar.
+- Animasi berhenti otomatis saat tab browser tidak terlihat dan mengikuti `prefers-reduced-motion`.
+- Gambar sudah dikecilkan (foto profil & banner dalam WebP; ikon maks. 128–160px). Total halaman ±185 KB (sebelumnya ±1 MB).
+- Saat mengganti gambar sendiri: foto profil cukup 400–500px, banner ±900×300px, ikon ±128px, lebih baik format WebP/JPG. Gambar di dalam tab dimuat malas (lazy) — hanya saat tab dibuka.
+- Header/footer eksternal tetap dimuat dari server komponen; matikan lewat `site.header` / `site.footer` jika tidak dipakai.
+
+## Tab "Card" (Kartu Rekening dari GitHub)
+
+Tab **Card** memuat widget dari repo `fikrispt/rekening` lewat script, tanpa menyalin file ke project ini. Isinya satu item bertipe `embed` di `tabs.items`:
+
+```js
+{ type: "embed", script: "https://fikrispt.github.io/rekening/js/kartu-rekening.js", minHeight: 360 }
+```
+
+- Data rekening, desain, dan teks kartu diambil dari `js/config.js` di repo rekening — edit di sana (lewat demo rekening), website ini otomatis ikut.
+- Script baru dimuat saat tab Card pertama kali terlihat (hemat kuota). Hanya URL `https://` atau path relatif yang diizinkan.
+- Syarat: GitHub Pages repo `rekening` aktif (Settings → Pages), supaya `https://fikrispt.github.io/rekening/js/kartu-rekening.js` bisa dibuka.
+- Di `demo.html`: Konten → Tab bar → tab "Card" → item "Embed script" (ubah URL / tinggi cadangan). Tab bisa disembunyikan, dipindah, atau dihapus seperti tab lain.
+- Satu halaman mendukung satu widget rekening.
+- Nomor rekening di halaman publik bisa dilihat siapa saja.

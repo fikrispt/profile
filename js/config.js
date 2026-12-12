@@ -1,5 +1,5 @@
 /**
- * CONFIG UTAMA — dibuat dari demo.html (2026-11-26)
+ * CONFIG UTAMA — dibuat dari demo.html (2026-12-12)
  * Timpa file js/config.js dengan file ini.
  */
 window.PROFILE_CONFIG = {
@@ -61,8 +61,8 @@ window.PROFILE_CONFIG = {
     }
   },
   "site": {
-    "header": false,
-    "footer": false
+    "header": true,
+    "footer": true
   },
   "layout": {
     "order": [
@@ -81,25 +81,15 @@ window.PROFILE_CONFIG = {
     "show": true,
     "style": "plain",
     "size": 22,
-    "pos": "custom",
+    "pos": "bottom-right",
     "direction": "row",
-    "x": 69.8,
-    "y": 87.3,
+    "x": 50,
+    "y": 50,
     "items": [
       {
-        "type": "custom",
+        "type": "email",
         "url": "https://mailto:fikrisaputra.id@gmail.com",
-        "icon": "assets/uploads/img-01.png"
-      },
-      {
-        "type": "custom",
-        "url": "https://github.com",
         "icon": "assets/uploads/img-02.png"
-      },
-      {
-        "type": "custom",
-        "url": "https://www.threads.com/@fikrispt",
-        "icon": "assets/uploads/img-03.png"
       },
       {
         "type": "instagram",
@@ -108,7 +98,7 @@ window.PROFILE_CONFIG = {
       {
         "type": "custom",
         "url": "https://www.tiktok.com/@fikrisaputra.id",
-        "icon": "assets/uploads/img-01.png"
+        "icon": "assets/uploads/img-03.png"
       },
       {
         "type": "custom",
@@ -150,6 +140,16 @@ window.PROFILE_CONFIG = {
         "color1": "#7c5cff",
         "color2": "#4f8bff",
         "textColor": "#ffffff"
+      },
+      {
+        "text": "Assets Premium",
+        "url": "https://",
+        "icon": "star",
+        "style": "pill",
+        "mode": "gradient",
+        "color1": "#7c5cff",
+        "color2": "#4f8bff",
+        "textColor": "#ffffff"
       }
     ]
   },
@@ -163,158 +163,7 @@ window.PROFILE_CONFIG = {
     "textMode": "auto",
     "textColor1": "#ffffff",
     "textColor2": "#c4b5fd",
-    "sections": [
-      {
-        "title": "Tools",
-        "showTitle": false,
-        "titleAlign": "left",
-        "columns": "1",
-        "effect": "stagger",
-        "gap": 9,
-        "items": [
-          {
-            "type": "row",
-            "label": "Tools",
-            "value": "",
-            "tone": "none",
-            "iconSize": 28,
-            "iconShape": "rounded",
-            "iconAlign": "right",
-            "maxIcons": 5,
-            "effect": "lift",
-            "icons": [
-              {
-                "src": "assets/uploads/img-05.svg",
-                "name": "Photoshop",
-                "url": ""
-              },
-              {
-                "src": "assets/uploads/img-06.svg",
-                "name": "Illustrator",
-                "url": ""
-              },
-              {
-                "src": "assets/uploads/img-07.svg",
-                "name": "After Effects",
-                "url": ""
-              },
-              {
-                "src": "assets/uploads/img-08.png",
-                "name": "SketchUp",
-                "url": ""
-              },
-              {
-                "src": "assets/uploads/img-09.png",
-                "name": "CapCut",
-                "url": ""
-              },
-              {
-                "src": "assets/uploads/img-10.svg",
-                "name": "Lightroom",
-                "url": ""
-              },
-              {
-                "src": "assets/uploads/img-11.svg",
-                "name": "Premiere Pro",
-                "url": ""
-              },
-              {
-                "src": "assets/uploads/img-12.svg",
-                "name": "InDesign",
-                "url": ""
-              }
-            ],
-            "span": "1",
-            "customMode": "solid",
-            "customColor1": "#1d1b3a",
-            "customColor2": "#3a2f7a"
-          },
-          {
-            "type": "row",
-            "label": "Skill",
-            "value": "Graphic Design · Web Design · 3D",
-            "tone": "dark",
-            "iconSize": 28,
-            "iconShape": "rounded",
-            "iconAlign": "right",
-            "maxIcons": 0,
-            "effect": "none",
-            "icons": [],
-            "span": "1",
-            "customMode": "solid",
-            "customColor1": "#332f6f",
-            "customColor2": "#3a2f7a"
-          }
-        ]
-      },
-      {
-        "title": "Judul",
-        "showTitle": false,
-        "titleAlign": "center",
-        "columns": 1,
-        "gap": 10,
-        "effect": "stagger",
-        "items": [
-          {
-            "type": "row",
-            "label": "Experience",
-            "value": "±7 Tahun",
-            "tone": "dark",
-            "customMode": "solid",
-            "customColor1": "#1d1b3a",
-            "customColor2": "#3a2f7a",
-            "iconSize": 28,
-            "iconShape": "rounded",
-            "iconAlign": "right",
-            "maxIcons": 0,
-            "effect": "none",
-            "icons": [],
-            "span": "1",
-            "src": "",
-            "height": 120,
-            "fit": "cover",
-            "radius": 14,
-            "caption": "",
-            "text": "Teks",
-            "align": "left"
-          },
-          {
-            "type": "row",
-            "label": "Open",
-            "value": "Freelance & Collaboration",
-            "tone": "custom",
-            "customMode": "gradient",
-            "customColor1": "#02032c",
-            "customColor2": "#0a117b",
-            "iconSize": 28,
-            "iconShape": "rounded",
-            "iconAlign": "right",
-            "maxIcons": 0,
-            "effect": "none",
-            "icons": [],
-            "span": "all",
-            "src": "",
-            "height": 120,
-            "fit": "cover",
-            "radius": 14,
-            "caption": "",
-            "text": "Teks",
-            "align": "left",
-            "labelColor": "#d6d9ff",
-            "valueColor": "#ffffff"
-          }
-        ]
-      },
-      {
-        "title": "Judul",
-        "showTitle": false,
-        "titleAlign": "center",
-        "columns": 1,
-        "gap": 10,
-        "effect": "stagger",
-        "items": []
-      }
-    ],
+    "sections": [],
     "actionShow": false,
     "actionIndex": 99,
     "actionText": "Hubungi Saya",
@@ -382,9 +231,372 @@ window.PROFILE_CONFIG = {
   },
   "copyright": {
     "show": true,
-    "text": "©2027 Fikri Saputra All Rights Reserved",
+    "text": "©2026 Fikri Saputra All Rights Reserved",
     "align": "center",
     "placement": "always",
     "size": 12
+  },
+  "tabs": {
+    "show": true,
+    "style": "pill",
+    "align": "full",
+    "showLabels": true,
+    "defaultTab": "tentang",
+    "remember": true,
+    "hash": true,
+    "items": [
+      {
+        "id": "tentang",
+        "label": "Tentang",
+        "icon": "user",
+        "hidden": false,
+        "sections": [
+          {
+            "title": "Tools",
+            "showTitle": false,
+            "titleAlign": "left",
+            "columns": "1",
+            "effect": "stagger",
+            "gap": 9,
+            "items": [
+              {
+                "type": "row",
+                "label": "Tools",
+                "value": "",
+                "tone": "none",
+                "iconSize": 28,
+                "iconShape": "rounded",
+                "iconAlign": "right",
+                "maxIcons": 5,
+                "effect": "lift",
+                "icons": [
+                  {
+                    "src": "assets/uploads/img-05.svg",
+                    "name": "Photoshop",
+                    "url": ""
+                  },
+                  {
+                    "src": "assets/uploads/img-06.svg",
+                    "name": "Illustrator",
+                    "url": ""
+                  },
+                  {
+                    "src": "assets/uploads/img-07.svg",
+                    "name": "After Effects",
+                    "url": ""
+                  },
+                  {
+                    "src": "assets/uploads/img-08.png",
+                    "name": "SketchUp",
+                    "url": ""
+                  },
+                  {
+                    "src": "assets/uploads/img-09.png",
+                    "name": "CapCut",
+                    "url": ""
+                  },
+                  {
+                    "src": "assets/uploads/img-10.svg",
+                    "name": "Lightroom",
+                    "url": ""
+                  },
+                  {
+                    "src": "assets/uploads/img-11.svg",
+                    "name": "Premiere Pro",
+                    "url": ""
+                  },
+                  {
+                    "src": "assets/uploads/img-12.svg",
+                    "name": "InDesign",
+                    "url": ""
+                  }
+                ],
+                "span": "1",
+                "customMode": "solid",
+                "customColor1": "#1d1b3a",
+                "customColor2": "#3a2f7a"
+              },
+              {
+                "type": "row",
+                "label": "Skill",
+                "value": "Graphic Design · Web Design · 3D",
+                "tone": "dark",
+                "iconSize": 28,
+                "iconShape": "rounded",
+                "iconAlign": "right",
+                "maxIcons": 0,
+                "effect": "none",
+                "icons": [],
+                "span": "1",
+                "customMode": "solid",
+                "customColor1": "#332f6f",
+                "customColor2": "#3a2f7a"
+              }
+            ]
+          },
+          {
+            "title": "Judul",
+            "showTitle": false,
+            "titleAlign": "center",
+            "columns": 1,
+            "gap": 10,
+            "effect": "stagger",
+            "items": [
+              {
+                "type": "row",
+                "label": "Experience",
+                "value": "±7 Tahun",
+                "tone": "dark",
+                "customMode": "solid",
+                "customColor1": "#1d1b3a",
+                "customColor2": "#3a2f7a",
+                "iconSize": 28,
+                "iconShape": "rounded",
+                "iconAlign": "right",
+                "maxIcons": 0,
+                "effect": "none",
+                "icons": [],
+                "span": "1",
+                "src": "",
+                "height": 120,
+                "fit": "cover",
+                "radius": 14,
+                "caption": "",
+                "text": "Teks",
+                "align": "left"
+              },
+              {
+                "type": "row",
+                "label": "Open",
+                "value": "Freelance & Collaboration",
+                "tone": "custom",
+                "customMode": "gradient",
+                "customColor1": "#02032c",
+                "customColor2": "#0a117b",
+                "iconSize": 28,
+                "iconShape": "rounded",
+                "iconAlign": "right",
+                "maxIcons": 0,
+                "effect": "none",
+                "icons": [],
+                "span": "all",
+                "src": "",
+                "height": 120,
+                "fit": "cover",
+                "radius": 14,
+                "caption": "",
+                "text": "Teks",
+                "align": "left",
+                "labelColor": "#d6d9ff",
+                "valueColor": "#ffffff"
+              }
+            ]
+          },
+          {
+            "title": "Judul",
+            "showTitle": false,
+            "titleAlign": "center",
+            "columns": 1,
+            "gap": 10,
+            "effect": "stagger",
+            "items": []
+          }
+        ]
+      },
+      {
+        "id": "portfolio",
+        "label": "Portfolio",
+        "icon": "grid",
+        "hidden": true,
+        "sections": [
+          {
+            "title": "Karya terbaru",
+            "showTitle": true,
+            "titleAlign": "left",
+            "columns": 2,
+            "gap": 10,
+            "effect": "stagger",
+            "items": [
+              {
+                "type": "image",
+                "src": "assets/portfolio/sample-1.jpg",
+                "height": 120,
+                "fit": "cover",
+                "radius": 14,
+                "caption": "Contoh karya 1",
+                "link": "",
+                "align": "center",
+                "span": "1"
+              },
+              {
+                "type": "image",
+                "src": "assets/portfolio/sample-2.jpg",
+                "height": 120,
+                "fit": "cover",
+                "radius": 14,
+                "caption": "Contoh karya 2",
+                "link": "",
+                "align": "center",
+                "span": "1"
+              },
+              {
+                "type": "image",
+                "src": "assets/portfolio/sample-3.jpg",
+                "height": 120,
+                "fit": "cover",
+                "radius": 14,
+                "caption": "Contoh karya 3",
+                "link": "",
+                "align": "center",
+                "span": "1"
+              },
+              {
+                "type": "image",
+                "src": "assets/portfolio/sample-4.jpg",
+                "height": 120,
+                "fit": "cover",
+                "radius": 14,
+                "caption": "Contoh karya 4",
+                "link": "",
+                "align": "center",
+                "span": "1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "layanan",
+        "label": "Layanan",
+        "icon": "briefcase",
+        "hidden": true,
+        "sections": [
+          {
+            "title": "Daftar layanan",
+            "showTitle": true,
+            "titleAlign": "left",
+            "columns": 1,
+            "gap": 10,
+            "effect": "stagger",
+            "items": [
+              {
+                "type": "price",
+                "label": "Desain Logo",
+                "value": "Mulai Rp 150.000",
+                "text": "Contoh: 2 konsep, 3x revisi, file siap pakai.",
+                "btnText": "Pesan",
+                "btnUrl": "https://",
+                "span": "all"
+              },
+              {
+                "type": "price",
+                "label": "Paket Konten Sosmed",
+                "value": "Mulai Rp 300.000",
+                "text": "Contoh: 10 template feed + highlight.",
+                "btnText": "Pesan",
+                "btnUrl": "https://",
+                "span": "all"
+              },
+              {
+                "type": "price",
+                "label": "Desain Website",
+                "value": "Hubungi saya",
+                "text": "Contoh: landing page responsif.",
+                "btnText": "Pesan",
+                "btnUrl": "https://",
+                "span": "all"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "card",
+        "label": "Card",
+        "icon": "card",
+        "hidden": false,
+        "sections": [
+          {
+            "title": "Rekening",
+            "showTitle": false,
+            "titleAlign": "left",
+            "columns": 1,
+            "gap": 10,
+            "effect": "none",
+            "items": [
+              {
+                "type": "embed",
+                "script": "https://fikrispt.github.io/rekening/js/kartu-rekening.js",
+                "minHeight": 360
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "kontak",
+        "label": "Kontak",
+        "icon": "whatsapp",
+        "hidden": true,
+        "sections": [
+          {
+            "title": "Hubungi saya",
+            "showTitle": true,
+            "titleAlign": "left",
+            "columns": 1,
+            "gap": 10,
+            "effect": "stagger",
+            "items": [
+              {
+                "type": "row",
+                "label": "WhatsApp",
+                "value": "Isi nomor",
+                "tone": "soft",
+                "customMode": "solid",
+                "customColor1": "#1d1b3a",
+                "customColor2": "#3a2f7a",
+                "iconSize": 28,
+                "iconShape": "rounded",
+                "iconAlign": "right",
+                "maxIcons": 0,
+                "effect": "none",
+                "icons": [],
+                "span": "all",
+                "src": "",
+                "height": 120,
+                "fit": "cover",
+                "radius": 14,
+                "caption": "",
+                "text": "",
+                "align": "left"
+              },
+              {
+                "type": "row",
+                "label": "Email",
+                "value": "nama@email.com",
+                "tone": "soft",
+                "customMode": "solid",
+                "customColor1": "#1d1b3a",
+                "customColor2": "#3a2f7a",
+                "iconSize": 28,
+                "iconShape": "rounded",
+                "iconAlign": "right",
+                "maxIcons": 0,
+                "effect": "none",
+                "icons": [],
+                "span": "all",
+                "src": "",
+                "height": 120,
+                "fit": "cover",
+                "radius": 14,
+                "caption": "",
+                "text": "",
+                "align": "left"
+              }
+            ]
+          }
+        ]
+      }
+    ]
   }
 };

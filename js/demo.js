@@ -88,13 +88,93 @@
   var ROW_BLANK = function () {
     return { type: "row", label: "Label", value: "Isi", tone: "soft", customMode: "solid", customColor1: "#1d1b3a", customColor2: "#3a2f7a",
       iconSize: 28, iconShape: "rounded", iconAlign: "right", maxIcons: 0, effect: "none", icons: [], span: "1",
-      src: "", height: 120, fit: "cover", radius: 14, caption: "", text: "Teks", align: "left" };
+      src: "", height: 120, fit: "cover", radius: 14, caption: "", link: "", text: "Teks", align: "left", btnText: "Pesan", btnUrl: "" };
   };
   var ITEM_TITLE = function (it, i) {
-    var t = it.type === "image" ? "Gambar" : it.type === "text" ? "Teks" : "Baris";
+    var t = it.type === "image" ? "Gambar" : it.type === "text" ? "Teks" : it.type === "price" ? "Harga" : it.type === "embed" ? "Embed" : "Baris";
     var d = it.label || (it.text ? String(it.text).slice(0, 18) : "");
     return t + " " + (i + 1) + (d ? " · " + d : "");
   };
+
+  /* daftar section (dipakai More Info dan tiap tab) */
+  function sectionListSpec(path) {
+    return {
+      path: path, max: 6, itemName: "Section",
+      title: function (it, i) { return "Section " + (i + 1) + (it.title ? " · " + it.title : ""); },
+      blank: function () { return { title: "Judul", showTitle: true, titleAlign: "center", columns: 1, gap: 10, effect: "stagger", items: [ROW_BLANK()] }; },
+      fields: function (b) { return [
+        { path: b + "title", label: "Judul section", type: "text" },
+        { path: b + "showTitle", label: "Tampilkan judul", type: "check" },
+        { path: b + "titleAlign", label: "Posisi judul", type: "choice", cols: 3, options: ALIGN3 },
+        { path: b + "titleColor", label: "Warna teks judul", type: "coloropt" },
+        { path: b + "columns", label: "Layout kolom", type: "choice", cols: 3, options: [["1", "1 kolom"], ["2", "2 kolom"], ["3", "3 kolom"]] },
+        { path: b + "gap", label: "Jarak antar item (px)", type: "range", min: 0, max: 30, step: 1 },
+        { path: b + "effect", label: "Efek muncul saat dibuka", type: "select",
+          options: [["none", "Tanpa efek"], ["fade", "Fade"], ["stagger", "Naik bergantian (stagger)"]] },
+        { type: "list", spec: {
+          path: b + "items", max: 12, itemName: "Item", title: ITEM_TITLE, blank: ROW_BLANK,
+          fields: function (ib) {
+            var row = isType(ib, ["row"]), price = isType(ib, ["price"]), rowp = isOneOf(ib + "type", ["row", "price"]), img = isType(ib, ["image"]), txt = isType(ib, ["text"]), emb = isType(ib, ["embed"]);
+            return [
+              { path: ib + "type", label: "Jenis item", type: "choice", cols: 3, options: [["row", "Baris"], ["image", "Gambar"], ["text", "Teks"], ["price", "Harga"], ["embed", "Embed script"]] },
+              /* embed script eksternal */
+              { path: ib + "script", label: "URL script (https://…)", type: "text", when: emb,
+                hint: "Contoh: https://fikrispt.github.io/rekening/js/kartu-rekening.js — data kartu diambil otomatis dari config.js repo tersebut." },
+              { path: ib + "minHeight", label: "Tinggi cadangan saat memuat (px)", type: "range", min: 0, max: 600, step: 10, when: emb },
+              /* baris */
+              { path: ib + "label", label: "Label / nama layanan", type: "text", when: rowp },
+              { path: ib + "labelColor", label: "Warna teks label", type: "coloropt", when: rowp },
+              { path: ib + "value", label: "Isi teks (kanan) / harga", type: "text", when: rowp },
+              { path: ib + "valueColor", label: "Warna teks isi / harga", type: "coloropt", when: rowp },
+              { path: ib + "tone", label: "Gaya latar baris", type: "select", when: row, options: [
+                ["soft", "Lembut"], ["dark", "Gelap"], ["glass", "Glass"], ["none", "Tanpa latar"], ["custom", "Warna sendiri"]] },
+              { path: ib + "customMode", label: "Warna latar", type: "select", options: COLOR_MODES,
+                when: function () { return row() && get(ib + "tone") === "custom"; } },
+              { path: ib + "customColor1", label: "Warna latar 1", type: "color", when: function () { return row() && get(ib + "tone") === "custom"; } },
+              { path: ib + "customColor2", label: "Warna latar 2", type: "color",
+                when: function () { return row() && get(ib + "tone") === "custom" && get(ib + "customMode") === "gradient"; } },
+              { path: ib + "iconAlign", label: "Posisi isi / ikon", type: "choice", cols: 3, options: ALIGN3, when: row },
+              { path: ib + "iconSize", label: "Ukuran ikon (px)", type: "range", min: 14, max: 64, step: 1, when: row },
+              { path: ib + "iconShape", label: "Bentuk ikon", type: "select", when: row,
+                options: [["rounded", "Rounded"], ["circle", "Bulat"], ["square", "Kotak"], ["tile", "Tile (dengan latar)"]] },
+              { path: ib + "maxIcons", label: "Ikon yang tampil (0 = semua)", type: "range", min: 0, max: 12, step: 1, when: row,
+                hint: "Sisanya jadi badge “3+” yang bisa diklik untuk membuka semua." },
+              { path: ib + "effect", label: "Efek hover ikon", type: "select", when: row,
+                options: [["none", "Tanpa efek"], ["lift", "Naik"], ["zoom", "Zoom"], ["glow", "Glow"]] },
+              { type: "multiupload", path: ib + "icons", label: "Tambah ikon", when: row },
+              { type: "list", when: row, spec: {
+                path: ib + "icons", max: 24, itemName: "Ikon",
+                title: function (it, i) { return "Ikon " + (i + 1) + (it.name ? " · " + it.name : ""); },
+                blank: function () { return { src: "", name: "", url: "" }; },
+                fields: function (kb) { return [
+                  { type: "image", path: kb + "src", label: "Gambar ikon", icon: true },
+                  { path: kb + "name", label: "Nama (muncul saat kursor di atas ikon)", type: "text" },
+                  { path: kb + "url", label: "Link (opsional)", type: "text" }
+                ]; }
+              }},
+              /* gambar */
+              { type: "image", path: ib + "src", label: "Gambar", photo: true, when: img, hint: "Atau seret file ke kotak ini." },
+              { path: ib + "height", label: "Tinggi gambar (px)", type: "range", min: 40, max: 320, step: 2, when: img },
+              { path: ib + "fit", label: "Pas gambar", type: "select", options: [["cover", "Penuhi (crop)"], ["contain", "Utuh (contain)"]], when: img },
+              { path: ib + "radius", label: "Sudut gambar (px)", type: "range", min: 0, max: 40, step: 1, when: img },
+              { path: ib + "caption", label: "Keterangan gambar", type: "text", when: img },
+              { path: ib + "link", label: "Link saat gambar diklik (opsional)", type: "text", when: img, hint: "Kosong = gambar diperbesar (lightbox)." },
+              { path: ib + "color", label: "Warna keterangan", type: "coloropt", when: img },
+              /* teks */
+              { path: ib + "text", label: "Isi teks / deskripsi", type: "textarea", when: function () { return txt() || price(); } },
+              { path: ib + "color", label: "Warna teks", type: "coloropt", when: function () { return txt() || price(); } },
+              { path: ib + "btnText", label: "Teks tombol (kosong = tanpa tombol)", type: "text", when: price },
+              { path: ib + "btnUrl", label: "Link tombol", type: "text", when: price, hint: "https://wa.me/62812…" },
+              { path: ib + "align", label: "Perataan", type: "choice", cols: 3, options: ALIGN3, when: function () { return txt() || img(); } },
+              /* umum */
+              { path: ib + "span", label: "Lebar di layout kolom", type: "choice", cols: 2, options: [["1", "1 kolom"], ["all", "Penuh"]] },
+              { type: "moveto", base: ib }
+            ];
+          }
+        }}
+      ]; }
+    };
+  }
 
   var SECTIONS = [
     /* ===== PROFIL ===== */
@@ -239,82 +319,14 @@
       { path: "cta.text", label: "Teks tombol", type: "text" },
       { path: "cta.defaultOpen", label: "Terbuka saat halaman dimuat", type: "check" },
       { path: "cta.shapeMode", label: "Warna bentuk tombol", type: "select",
-        options: [["glass", "Glass morphism (awal)"], ["solid", "Solid"], ["gradient", "Gradient"]] },
+        options: [["liquid", "Liquid Glass"], ["glass", "Glass morphism"], ["solid", "Solid"], ["gradient", "Gradient"]] },
       { path: "cta.shapeColor1", label: "Warna bentuk 1", type: "color", when: isOneOf("cta.shapeMode", ["solid", "gradient"]) },
       { path: "cta.shapeColor2", label: "Warna bentuk 2", type: "color", when: isGrad("cta.shapeMode") },
       { path: "cta.textMode", label: "Warna teks tombol", type: "select",
         options: [["auto", "Otomatis (ikut tema)"], ["solid", "Solid"], ["gradient", "Gradient"]] },
       { path: "cta.textColor1", label: "Warna teks 1", type: "color", when: isOneOf("cta.textMode", ["solid", "gradient"]) },
       { path: "cta.textColor2", label: "Warna teks 2", type: "color", when: isGrad("cta.textMode") }
-    ], list: {
-      path: "cta.sections", max: 6, itemName: "Section",
-      title: function (it, i) { return "Section " + (i + 1) + (it.title ? " · " + it.title : ""); },
-      blank: function () { return { title: "Judul", showTitle: true, titleAlign: "center", columns: 1, gap: 10, effect: "stagger", items: [ROW_BLANK()] }; },
-      fields: function (b) { return [
-        { path: b + "title", label: "Judul section", type: "text" },
-        { path: b + "showTitle", label: "Tampilkan judul", type: "check" },
-        { path: b + "titleAlign", label: "Posisi judul", type: "choice", cols: 3, options: ALIGN3 },
-        { path: b + "titleColor", label: "Warna teks judul", type: "coloropt" },
-        { path: b + "columns", label: "Layout kolom", type: "choice", cols: 3, options: [["1", "1 kolom"], ["2", "2 kolom"], ["3", "3 kolom"]] },
-        { path: b + "gap", label: "Jarak antar item (px)", type: "range", min: 0, max: 30, step: 1 },
-        { path: b + "effect", label: "Efek muncul saat dibuka", type: "select",
-          options: [["none", "Tanpa efek"], ["fade", "Fade"], ["stagger", "Naik bergantian (stagger)"]] },
-        { type: "list", spec: {
-          path: b + "items", max: 12, itemName: "Item", title: ITEM_TITLE, blank: ROW_BLANK,
-          fields: function (ib) {
-            var row = isType(ib, ["row"]), img = isType(ib, ["image"]), txt = isType(ib, ["text"]);
-            return [
-              { path: ib + "type", label: "Jenis item", type: "choice", cols: 3, options: [["row", "Baris"], ["image", "Gambar"], ["text", "Teks"]] },
-              /* baris */
-              { path: ib + "label", label: "Label", type: "text", when: row },
-              { path: ib + "labelColor", label: "Warna teks label", type: "coloropt", when: row },
-              { path: ib + "value", label: "Isi teks (kanan)", type: "text", when: row },
-              { path: ib + "valueColor", label: "Warna teks isi", type: "coloropt", when: row },
-              { path: ib + "tone", label: "Gaya latar baris", type: "select", when: row, options: [
-                ["soft", "Lembut"], ["dark", "Gelap"], ["glass", "Glass"], ["none", "Tanpa latar"], ["custom", "Warna sendiri"]] },
-              { path: ib + "customMode", label: "Warna latar", type: "select", options: COLOR_MODES,
-                when: function () { return row() && get(ib + "tone") === "custom"; } },
-              { path: ib + "customColor1", label: "Warna latar 1", type: "color", when: function () { return row() && get(ib + "tone") === "custom"; } },
-              { path: ib + "customColor2", label: "Warna latar 2", type: "color",
-                when: function () { return row() && get(ib + "tone") === "custom" && get(ib + "customMode") === "gradient"; } },
-              { path: ib + "iconAlign", label: "Posisi isi / ikon", type: "choice", cols: 3, options: ALIGN3, when: row },
-              { path: ib + "iconSize", label: "Ukuran ikon (px)", type: "range", min: 14, max: 64, step: 1, when: row },
-              { path: ib + "iconShape", label: "Bentuk ikon", type: "select", when: row,
-                options: [["rounded", "Rounded"], ["circle", "Bulat"], ["square", "Kotak"], ["tile", "Tile (dengan latar)"]] },
-              { path: ib + "maxIcons", label: "Ikon yang tampil (0 = semua)", type: "range", min: 0, max: 12, step: 1, when: row,
-                hint: "Sisanya jadi badge “3+” yang bisa diklik untuk membuka semua." },
-              { path: ib + "effect", label: "Efek hover ikon", type: "select", when: row,
-                options: [["none", "Tanpa efek"], ["lift", "Naik"], ["zoom", "Zoom"], ["glow", "Glow"]] },
-              { type: "multiupload", path: ib + "icons", label: "Tambah ikon", when: row },
-              { type: "list", when: row, spec: {
-                path: ib + "icons", max: 24, itemName: "Ikon",
-                title: function (it, i) { return "Ikon " + (i + 1) + (it.name ? " · " + it.name : ""); },
-                blank: function () { return { src: "", name: "", url: "" }; },
-                fields: function (kb) { return [
-                  { type: "image", path: kb + "src", label: "Gambar ikon", icon: true },
-                  { path: kb + "name", label: "Nama (muncul saat kursor di atas ikon)", type: "text" },
-                  { path: kb + "url", label: "Link (opsional)", type: "text" }
-                ]; }
-              }},
-              /* gambar */
-              { type: "image", path: ib + "src", label: "Gambar", photo: true, when: img, hint: "Atau seret file ke kotak ini." },
-              { path: ib + "height", label: "Tinggi gambar (px)", type: "range", min: 40, max: 320, step: 2, when: img },
-              { path: ib + "fit", label: "Pas gambar", type: "select", options: [["cover", "Penuhi (crop)"], ["contain", "Utuh (contain)"]], when: img },
-              { path: ib + "radius", label: "Sudut gambar (px)", type: "range", min: 0, max: 40, step: 1, when: img },
-              { path: ib + "caption", label: "Keterangan gambar", type: "text", when: img },
-              { path: ib + "color", label: "Warna keterangan", type: "coloropt", when: img },
-              /* teks */
-              { path: ib + "text", label: "Isi teks", type: "textarea", when: txt },
-              { path: ib + "color", label: "Warna teks", type: "coloropt", when: txt },
-              { path: ib + "align", label: "Perataan", type: "choice", cols: 3, options: ALIGN3, when: function () { return txt() || img(); } },
-              /* umum */
-              { path: ib + "span", label: "Lebar di layout kolom", type: "choice", cols: 2, options: [["1", "1 kolom"], ["all", "Penuh"]] },
-              { type: "moveto", base: ib }
-            ];
-          }
-        }}
-      ]; }
-    }, after: [
+    ], list: sectionListSpec("cta.sections"), after: [
       { path: "cta.actionShow", label: "Tampilkan tombol aksi di bawah section", type: "check" },
       { path: "cta.actionText", label: "Teks tombol aksi", type: "text" },
       { path: "cta.actionUrl", label: "Link tombol aksi", type: "text", hint: "https://wa.me/62812…  ·  mailto:email@domain.com" },
@@ -322,6 +334,31 @@
         ["3", "Setelah section 3"], ["4", "Setelah section 4"], ["5", "Setelah section 5"], ["99", "Paling bawah"]],
         hint: "Di mode edit, tombol aksi juga bisa diseret langsung di preview." }
     ]},
+    { tab: "konten", title: "Tab bar (di dalam More Info)", fields: [
+      { path: "tabs.show", label: "Tampilkan tab bar", type: "check" },
+      { path: "tabs.style", label: "Gaya tab", type: "choice", cols: 3, options: [["pill", "Pill"], ["underline", "Garis"], ["segmented", "Segmen"]] },
+      { path: "tabs.align", label: "Susunan tab", type: "choice", cols: 3, options: [["start", "Kiri"], ["center", "Tengah"], ["full", "Penuh"]] },
+      { path: "tabs.showLabels", label: "Tampilkan nama tab (matikan = ikon saja)", type: "check" },
+      { path: "tabs.defaultTab", label: "ID tab awal", type: "text", hint: "Isi dengan ID salah satu tab di bawah (mis. portfolio)." },
+      { path: "tabs.remember", label: "Ingat tab terakhir yang dibuka pengunjung", type: "check" },
+      { path: "tabs.hash", label: "Tab terbuka lewat link #id (mis. /#layanan)", type: "check" }
+    ], list: {
+      path: "tabs.items", max: 8, itemName: "Tab",
+      title: function (it, i) { return "Tab " + (i + 1) + (it.label ? " · " + it.label : "") + (it.hidden ? " (disembunyikan)" : ""); },
+      blank: function () {
+        var used = (get("tabs.items") || []).map(function (t) { return t.id; }), n = used.length + 1;
+        while (used.indexOf("tab-" + n) !== -1) n++;
+        return { id: "tab-" + n, label: "Tab baru", icon: "star", hidden: false,
+          sections: [{ title: "Judul", showTitle: true, titleAlign: "left", columns: 1, gap: 10, effect: "none", items: [ROW_BLANK()] }] };
+      },
+      fields: function (b) { return [
+        { path: b + "label", label: "Nama tab", type: "text" },
+        { path: b + "id", label: "ID tab (huruf kecil, tanpa spasi)", type: "text", hint: "Dipakai untuk link #id. Jika diubah, sesuaikan juga “ID tab awal”." },
+        { path: b + "icon", label: "Ikon tab", type: "select", options: PC.TAB_ICONS },
+        { path: b + "hidden", label: "Sembunyikan tab ini (hide / unhide)", type: "check" },
+        { type: "list", spec: sectionListSpec(b + "sections") }
+      ]; }
+    }},
     { tab: "konten", title: "Copyright", fields: [
       { path: "copyright.show", label: "Tampilkan copyright", type: "check" },
       { path: "copyright.text", label: "Teks copyright", type: "text" },
@@ -732,29 +769,30 @@
   }
 
   /* pindahkan item More Info ke section lain (atau ke posisi tertentu) */
-  function moveItem(sFrom, jFrom, sTo, jTo) {
-    var secs = get("cta.sections") || [];
+  function moveItem(sFrom, jFrom, sTo, jTo, spath) {
+    spath = spath || "cta.sections";
+    var secs = get(spath) || [];
     var src = secs[sFrom] && secs[sFrom].items, dst = secs[sTo] && secs[sTo].items;
     if (!src || !dst || !src[jFrom]) return;
     var it = src.splice(jFrom, 1)[0];
     if (jTo == null || jTo > dst.length) jTo = dst.length;
     if (sFrom === sTo && jFrom < jTo) jTo--;
     dst.splice(Math.max(0, jTo), 0, it);
-    setValue("cta.sections", secs);
+    setValue(spath, secs);
     rebuildPanel();
   }
 
   /* dropdown "Pindahkan ke section …" di tiap item */
   function moveControl(f) {
-    var m = /^cta\.sections\.(\d+)\.items\.(\d+)\.$/.exec(f.base);
+    var m = /^(.*sections)\.(\d+)\.items\.(\d+)\.$/.exec(f.base);
     var node = h("div", { class: "field" });
     if (!m) return node;
-    var S = parseInt(m[1], 10), J = parseInt(m[2], 10);
-    var secs = get("cta.sections") || [];
+    var SP = m[1], S = parseInt(m[2], 10), J = parseInt(m[3], 10);
+    var secs = get(SP) || [];
     if (secs.length < 2) { node.hidden = true; return node; }
     var sel = h("select", {}, [h("option", { value: "", text: "Pindahkan ke section…" })].concat(
       secs.map(function (sc, i) { return i === S ? null : h("option", { value: String(i), text: "Section " + (i + 1) + (sc.title ? " · " + sc.title : "") }); })));
-    sel.addEventListener("change", function () { if (sel.value !== "") moveItem(S, J, parseInt(sel.value, 10), null); });
+    sel.addEventListener("change", function () { if (sel.value !== "") moveItem(S, J, parseInt(sel.value, 10), null, SP); });
     node.appendChild(h("label", { text: "Pindah item ini" }));
     node.appendChild(sel);
     return node;
@@ -1169,6 +1207,9 @@
     var t = targetOf(e);
     if (editing && t === editing) return; // klik di dalam teks yang sedang diedit
     if (editing) commitEdit();
+    // klik tab (selain nama tab yang aktif) = pindah tab seperti biasa
+    var tabBtn = e.target.closest ? e.target.closest(".tab") : null;
+    if (tabBtn && cardEl.contains(tabBtn) && !t) { closePop(); return; }
     if (!t) { closePop(); e.preventDefault(); e.stopPropagation(); return; }
 
     focusField(t.dataset.panel || t.dataset.edit);   // panel kiri langsung ke pengaturan ini
@@ -1421,7 +1462,17 @@
       return { path: "layout.order", siblings: function () { return $$("[data-block]", cardEl); } };
     }
     if (node.getAttribute("data-sort") === "row") {   // item More Info: bisa pindah antar-section
-      return { path: "items*", siblings: function () { return $$('[data-sort="row"]', cardEl); } };
+      var rp = /^(.*)\.(\d+)\.items$/.exec(node.getAttribute("data-sort-path") || "");
+      var sp = rp ? rp[1] : "cta.sections";
+      return { path: "items*", spath: sp, siblings: function () {
+        return $$('[data-sort="row"]', cardEl).filter(function (n) {
+          var m2 = /^(.*)\.(\d+)\.items$/.exec(n.getAttribute("data-sort-path") || "");
+          return m2 && m2[1] === sp;
+        });
+      } };
+    }
+    if (node.getAttribute("data-sort") === "tab") {
+      return { path: "tabs.items", siblings: function () { return $$('[data-sort="tab"]', cardEl); } };
     }
     var path = node.getAttribute("data-sort-path");
     return { path: path, siblings: function () {
@@ -1439,11 +1490,21 @@
       if (info.path === "items*") {
         var nodes = info.siblings();
         var meta = nodes.map(function (n) {
-          var mm = /sections\.(\d+)\./.exec(n.getAttribute("data-sort-path")) || [];
+          var mm = /sections\.(\d+)\.items$/.exec(n.getAttribute("data-sort-path")) || [];
           return { s: parseInt(mm[1], 10), j: parseInt(n.getAttribute("data-sort-idx"), 10) };
         });
         var src = meta[f], tgt = t < meta.length ? meta[t] : { s: meta[meta.length - 1].s, j: meta[meta.length - 1].j + 1 };
-        moveItem(src.s, src.j, tgt.s, tgt.j);
+        moveItem(src.s, src.j, tgt.s, tgt.j, info.spath);
+      } else if (info.path === "tabs.items") {
+        // tab terlihat dipindah; tab tersembunyi tetap di slot-nya
+        var cur = (get("tabs.items") || []).slice();
+        var idxs = info.siblings().map(function (n) { return parseInt(n.getAttribute("data-sort-idx"), 10); });
+        var order = idxs.slice();
+        order.splice(t, 0, order.splice(f, 1)[0]);
+        var slots = idxs.slice().sort(function (x, y) { return x - y; }), nxt = cur.slice();
+        order.forEach(function (oi, k) { nxt[slots[k]] = cur[oi]; });
+        setValue("tabs.items", nxt);
+        rebuildPanel();
       } else if (info.path === "cta.sections") {
         // section + tombol aksi dalam satu daftar urutan
         var toks = info.siblings().map(function (n) { return n.getAttribute("data-sort-idx"); });
