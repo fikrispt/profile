@@ -517,7 +517,7 @@ window.PROFILE_CONFIG = {
         "hidden": false,
         "sections": [
           {
-            "title": "Rekening",
+            "title": "Card",
             "showTitle": false,
             "titleAlign": "left",
             "columns": 1,
@@ -526,7 +526,7 @@ window.PROFILE_CONFIG = {
             "items": [
               {
                 "type": "embed",
-                "script": "https://fikrispt.github.io/rekening/js/kartu-rekening.js",
+                "script": "https://fikrispt.github.io/card/js/kartu-rekening.js",
                 "minHeight": 360
               }
             ]
